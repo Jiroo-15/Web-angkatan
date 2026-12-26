@@ -1,4 +1,7 @@
 import { useEffect, useState } from "react";
+import Lenis from "lenis";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   DUMMY_ANNOUNCEMENTS,
   GALLERY_ITEMS,
@@ -15,6 +18,28 @@ import Footer from "./components/Footer";
 import DetailModal from "./components/DetailModal";
 
 export default function App() {
+  useEffect(() => {
+    const lenis = new Lenis({
+      duration: 1.15,
+      smoothWheel: true,
+      anchors: true, // mendukung klik #lomba, #info, #galeri, #beranda
+    });
+
+    lenis.on("scroll", ScrollTrigger.update);
+
+    const tick = (time) => {
+      lenis.raf(time * 1000);
+    };
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
+
+    return () => {
+      gsap.ticker.remove(tick);
+      lenis.destroy();
+    };
+  }, []);
+
+
   const [announcements, setAnnouncements] = useState(DUMMY_ANNOUNCEMENTS);
   const [selectedItem, setSelectedItem] = useState(null);
 
@@ -29,6 +54,7 @@ export default function App() {
   */
 
   return (
+
     <div className="min-h-screen bg-[#f4f3ef] text-zinc-900">
       <Navbar />
       <main>

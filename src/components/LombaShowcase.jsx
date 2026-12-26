@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import SplitHeading from "./SplitHeading";
+import PixelCard from "./PixelCard";
 
 export default function LombaShowcase({ items, onSelectItem }) {
   const railRef = useRef(null);
@@ -90,9 +92,10 @@ export default function LombaShowcase({ items, onSelectItem }) {
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">
               Kompetisi
             </p>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight">
-              Informasi & Poster Lomba
-            </h2>
+            <SplitHeading
+              text="Informasi & Poster Lomba"
+              className="mt-2 text-3xl font-bold tracking-tight"
+            />
           </div>
 
           <div className="flex items-center gap-3">

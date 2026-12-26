@@ -1,3 +1,6 @@
+import SplitHeading from "./SplitHeading";
+import PixelCard from "./PixelCard";
+
 export default function GallerySection({ items }) {
   return (
     <section id="galeri" className="border-t border-zinc-300 bg-[#f4f3ef]">
@@ -6,22 +9,23 @@ export default function GallerySection({ items }) {
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">
             02 / Dokumentasi
           </p>
-          <h2 className="mt-2 text-3xl font-bold tracking-tight">
-            Arsip & Galeri Kegiatan
-          </h2>
+          <SplitHeading
+            text="Arsip & Galeri Kegiatan"
+            className="mt-2 text-3xl font-bold tracking-tight"
+          />
         </div>
 
         <div className="grid gap-6 md:grid-cols-3">
-          {items.map((item) => (
-            <figure key={item.id} className="group">
+          {items.map((item, idx) => (
+            <PixelCard key={item.id} index={idx} className="p-3">
               <div
-                className={`aspect-[4/3] w-full overflow-hidden rounded-2xl ${item.color} transition-transform duration-300 group-hover:scale-[1.02]`}
+                className={`aspect-[4/3] w-full overflow-hidden border-2 border-zinc-950 ${item.color}`}
               />
-              <figcaption className="mt-3 flex items-center justify-between text-sm">
+              <div className="mt-3 flex items-center justify-between text-sm">
                 <span className="font-medium">{item.title}</span>
                 <span className="text-zinc-500">{item.year}</span>
-              </figcaption>
-            </figure>
+              </div>
+            </PixelCard>
           ))}
         </div>
       </div>

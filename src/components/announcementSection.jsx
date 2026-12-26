@@ -1,3 +1,6 @@
+import SplitHeading from "./SplitHeading";
+import PixelCard from "./PixelCard";
+
 export default function AnnouncementsSection({ announcements, onSelectItem }) {
   return (
     <section id="info" className="border-t border-zinc-300 bg-white">
@@ -7,17 +10,19 @@ export default function AnnouncementsSection({ announcements, onSelectItem }) {
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">
               01 / Update
             </p>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight">
-              Pengumuman Terbaru
-            </h2>
+            <SplitHeading
+              text="Pengumuman Terbaru"
+              className="mt-2 text-3xl font-bold tracking-tight"
+            />
           </div>
         </div>
 
         <div className="grid gap-6 md:grid-cols-3">
-          {announcements.map((item) => (
-            <article
+          {announcements.map((item, idx) => (
+            <PixelCard
               key={item.id}
-              className="flex flex-col justify-between rounded-2xl border border-zinc-200 bg-[#faf9f6] p-6"
+              index={idx}
+              className="flex flex-col justify-between p-6"
             >
               <div>
                 <div className="flex items-center justify-between text-xs text-zinc-500">
@@ -31,15 +36,14 @@ export default function AnnouncementsSection({ announcements, onSelectItem }) {
                   {item.summary}
                 </p>
               </div>
-
               <button
                 type="button"
                 onClick={() => onSelectItem(item)}
-                className="mt-6 w-fit cursor-pointer text-sm font-medium underline underline-offset-4 transition-colors hover:text-zinc-600"
+                className="mt-6 w-fit cursor-pointer border-b-2 border-zinc-950 pb-0.5 text-sm font-semibold hover:text-zinc-600"
               >
-                Lihat detail
+                Lihat Detail
               </button>
-            </article>
+            </PixelCard>
           ))}
         </div>
       </div>
