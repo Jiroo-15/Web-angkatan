@@ -7,9 +7,10 @@ export default function HeroSection() {
         <img
         src={valleyDay}
         alt="Lembah pixel art siang hari"
-        className="pixel-img pointer-events-none absolute inset-0 z-0 h-full w-full object-cover object-center"
+        aria-hidden="true"
+        className="absolute inset-0 h-full w-full object-cover"
       />
-      <div className="relative z-10 mx-auto flex min-h-[620px] max-w-5xl flex-col items-center justify-center px-6 pt-24 pb-28 text-center md:min-h-[700px] md:pt-28">
+      <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center px-6 py-20 text-center">
         <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-zinc-950/85 drop-shadow-[0_1px_0_rgba(244,243,239,0.9)]">
           Portal Informasi Resmi Fasilkom 26
         </p>
