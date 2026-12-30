@@ -16,6 +16,7 @@ import AnnouncementsSection from "./components/announcementSection";
 import GallerySection from "./components/GallerySection";
 import Footer from "./components/Footer";
 import DetailModal from "./components/DetailModal";
+import PixelLoadingScreen from "./components/PixelLoadingScreen";
 
 export default function App() {
   useEffect(() => {
@@ -55,8 +56,15 @@ export default function App() {
 
   return (
 
-    <div className="min-h-screen bg-[#f4f3ef] text-zinc-900">
-      <Navbar />
+    <>
+      <PixelLoadingScreen
+        onFinish={() => {
+          requestAnimationFrame(() => ScrollTrigger.refresh());
+        }}
+      /> 
+
+      <div className="min-h-screen bg-[#f4f3ef] text-zinc-900">
+        <Navbar />
       <main>
         <HeroSection />
         <QuickLinksStrip links={QUICK_LINKS} />
@@ -67,8 +75,9 @@ export default function App() {
         />
         <GallerySection items={GALLERY_ITEMS} />
       </main>
-      <Footer />
-      <DetailModal item={selectedItem} onClose={() => setSelectedItem(null)} />
-    </div>
+        <Footer />
+        <DetailModal item={selectedItem} onClose={() => setSelectedItem(null)} />
+      </div>
+    </>
   );
 }

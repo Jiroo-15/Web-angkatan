@@ -2,7 +2,7 @@ export default function QuickLinksStrip({ links = [] }) {
   return (
     <section
       aria-label="Tautan cepat"
-      className="relative z-20 overflow-x-clip border-y-2 border-zinc-950 bg-[#f4f3ef]"
+      className="relative z-20 overflow-x-clip border-y-2 border-zinc-950 bg-[#f4f3ef]  "
     >
       <div className="mx-auto grid max-w-6xl grid-cols-1 divide-y-2 divide-zinc-950 sm:grid-cols-2 sm:divide-x-2 sm:divide-y-0 lg:grid-cols-4">
         {links.map((link, idx) => (

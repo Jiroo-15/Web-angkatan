@@ -20,7 +20,7 @@ export const LOMBA_ITEMS = [
     id: "02",
     tag: "Lomba",
     date: "Deadline 22 Jan 2027",
-    title: "Hackathon Kampus",
+    title: "Hackathon Kampus IPB",
     summary: "Bangun solusi digital dalam 24 jam bersama tim.",
     detail:
       "Boleh memakai stack bebas (React, Laravel, dll.). Presentasi akhir di depan juri kampus.",
@@ -44,6 +44,24 @@ export const LOMBA_ITEMS = [
     summary: "Latihan & seleksi algoritma pemrograman.",
     detail:
       "Sesi pemanasan dibuka tiap Jumat sore. Detail akun judge akan dibagikan di grup.",
+    color: "bg-zinc-300",
+  },
+  {
+    id: "05",
+    tag: "Lomba",
+    date: "Deadline 3 Mei 2027",
+    title: "Bisnis Analyst",
+    summary: "Analisis data bisnis",
+    detail: "Sesi Pendaftaran dibuka dari 15 Maret 2027 - 1 Mei 2027",
+    color: "bg-zinc-300",
+  },
+  {
+    id: "06",
+    tag: "Lomba",
+    date: "Deadline 20 januari 2027",
+    title: "hacketon STEI-K",
+    summary: "Bantai anak itb",
+    detail: "Sesi Pendaftaran dibuka dari 1 januari - 19 januri 2027",
     color: "bg-zinc-300",
   },
 ];
@@ -84,7 +102,10 @@ export const DUMMY_ANNOUNCEMENTS = [
 ];
 
 export const GALLERY_ITEMS = [
-  { id: 1, title: "Malam Keakraban", year: "2026", color: "bg-zinc-200" },
+  { id: 1, title: "Malam Keakraban", year: "2026", color: "bg-zinc-300" },
   { id: 2, title: "Seminar Akademik", year: "2026", color: "bg-stone-300" },
   { id: 3, title: "Rapat Kerja Divisi", year: "2026", color: "bg-neutral-200" },
+  { id: 4, title: "Estafet tepung", year: "2026", color: "bg-zinc-300"},
+  { id: 5, title: "Api Unggun", year: "2026", color: "bg-stone-300"},
+  { id: 6, title: "Workshop IOT", year: "2026", color: "bg-neutral-200"}
 ];

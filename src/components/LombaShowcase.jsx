@@ -42,7 +42,7 @@ export default function LombaShowcase({ items = [], onSelectItem }) {
                   <span className="font-mono font-semibold text-zinc-900">
                     {item.id}
                   </span>
-                  <span>Klik untuk detail</span>
+                  <span>Klik Lihat detail</span>
                 </div>
 
                 <h3 className="mt-2 text-xl font-semibold text-zinc-950">
