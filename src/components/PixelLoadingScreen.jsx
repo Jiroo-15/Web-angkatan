@@ -22,7 +22,7 @@ export default function PixelLoadingScreen({
       return;
     }
 
-    // Kunci scroll saat layar boot tampil (aman untuk Lenis & body)
+    // Kunci scroll pas layar boot tampil (aman aje untuk Lenis & body)
     document.documentElement.classList.add("overflow-hidden");
     const start = performance.now();
     let rafId;
@@ -31,7 +31,7 @@ export default function PixelLoadingScreen({
     const tick = (now) => {
       const elapsed = now - start;
       const ratio = Math.min(1, elapsed / durationMs);
-      // Easing patah-patah ala step arcade
+      // Easing patah-patah ala-ala step arcade
       const stepped = Math.min(100, Math.round(ratio * 100));
       setProgress(stepped);
 
@@ -80,7 +80,6 @@ export default function PixelLoadingScreen({
           transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
           className="fixed inset-0 z-50 flex items-center justify-center bg-[#f4f3ef] p-6"
         >
-          {/* Pola dot/grid pixel halus */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 opacity-20"
@@ -92,7 +91,6 @@ export default function PixelLoadingScreen({
           />
 
           <div className="relative w-full max-w-md border-2 border-zinc-950 bg-white shadow-[8px_8px_0px_#18181b]">
-            {/* Title bar ala jendela retro */}
             <div className="flex items-center justify-between border-b-2 border-zinc-950 bg-zinc-950 px-4 py-2 font-mono text-xs font-bold uppercase tracking-widest text-[#f4f3ef]">
               <span>{title}</span>
               <button
@@ -115,7 +113,6 @@ export default function PixelLoadingScreen({
                 </p>
               </div>
 
-              {/* Bar kotak-kotak berbasis segmen */}
               <div
                 className="grid gap-1.5 border-2 border-zinc-950 bg-[#f4f3ef] p-2"
                 style={{
